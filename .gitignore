@@ -2,3 +2,5 @@ node_modules/
 dist/
 .xmcp/
 xmcp-env.d.ts
+.idea/workspace.xml
+.claude/worktrees/

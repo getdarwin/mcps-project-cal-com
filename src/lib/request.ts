@@ -2,12 +2,12 @@ import axios from "axios"
 import { getConfig } from "./config"
 
 /**
- * Creates an axios instance configured from environment and x-config.
+ * Creates an axios instance configured from the `x-config` request header.
  *
- * - BASE_URL comes from the `BASE_URL` environment variable (hardcoded per server)
- * - x-config can provide:
- *     headers  → forwarded as-is as HTTP headers (any key, any casing)
- *     path     → appended to BASE_URL (e.g. "/v1")
+ * Config keys read:
+ *   BASE_URL       → axios baseURL
+ *   API_KEY        → forwarded as X-API-Key
+ *   AUTHORIZATION  → forwarded as Authorization
  *
  * Usage inside any tool:
  *   import { getRequest } from "../lib/request";
@@ -16,24 +16,19 @@ import { getConfig } from "./config"
  */
 export function getRequest() {
   const config = getConfig()
-  const baseUrl = process.env.BASE_URL || ""
 
-  // Build full URL: BASE_URL + optional path from x-config
-  const path = config.path || ""
-  const fullBaseUrl = baseUrl + path
-
-  // Forward all headers from x-config as-is
-  const forwardedHeaders: Record<string, string> = {}
-  if (config.headers && typeof config.headers === "object") {
-    for (const [key, value] of Object.entries(config.headers)) {
-      if (typeof value === "string") {
-        forwardedHeaders[key] = value
-      }
-    }
+  if (!config.BASE_URL) {
+    throw new Error("BASE_URL is required for request client")
   }
 
+  const forwardedHeaders: Record<string, string> = {}
+  if (config.API_KEY) forwardedHeaders["X-API-Key"] = config.API_KEY
+  if (config.AUTHORIZATION)
+    forwardedHeaders["Authorization"] = config.AUTHORIZATION
+
   return axios.create({
-    baseURL: fullBaseUrl,
+    baseURL: config.BASE_URL,
     headers: forwardedHeaders,
+    timeout: 10000,
   })
 }
