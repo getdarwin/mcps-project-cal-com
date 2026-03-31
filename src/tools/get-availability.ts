@@ -3,9 +3,9 @@ import { type InferSchema } from "xmcp"
 import { getRequest } from "../lib/request"
 
 export const schema = {
-  eventTypeId: z.number().describe("The Cal.com event type ID to check availability for"),
-  startTime: z.string().describe("Start of the availability window in ISO 8601 format (e.g. 2024-06-15T00:00:00Z)"),
-  endTime: z.string().describe("End of the availability window in ISO 8601 format (e.g. 2024-06-20T23:59:59Z)"),
+  eventTypeId: z.number().int().positive().describe("The Cal.com event type ID to check availability for"),
+  startTime: z.string().datetime().describe("Start of the availability window in ISO 8601 format (e.g. 2024-06-15T00:00:00Z)"),
+  endTime: z.string().datetime().describe("End of the availability window in ISO 8601 format (e.g. 2024-06-20T23:59:59Z)"),
   username: z.string().optional().describe("Cal.com username of the host (optional if inferred from the event type)"),
 }
 

@@ -4,8 +4,8 @@ import { getConfig } from "../lib/config"
 import { getRequest } from "../lib/request"
 
 export const schema = {
-  eventTypeId: z.number().describe("The Cal.com event type ID to book"),
-  start: z.string().describe("Start time in ISO 8601 format (e.g. 2024-06-15T10:00:00Z)"),
+  eventTypeId: z.number().int().positive().describe("The Cal.com event type ID to book"),
+  start: z.string().datetime().describe("Start time in ISO 8601 format (e.g. 2024-06-15T10:00:00Z)"),
   attendeeName: z.string().describe("Full name of the attendee"),
   attendeeEmail: z.string().email().describe("Email address of the attendee"),
   attendeeTimezone: z.string().describe("IANA timezone of the attendee (e.g. America/New_York)"),

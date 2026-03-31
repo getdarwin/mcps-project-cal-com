@@ -16,7 +16,7 @@ export default async function getBooking({
 }: InferSchema<typeof schema>) {
   const request = getRequest()
 
-  const { data } = await request.get(`/bookings/${bookingUid}`, {
+  const { data } = await request.get(`/bookings/${encodeURIComponent(bookingUid)}`, {
     headers: { "cal-api-version": "2024-08-13" },
   })
 

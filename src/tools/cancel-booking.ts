@@ -22,7 +22,7 @@ export default async function cancelBooking({
     ...(cancellationReason ? { cancellationReason } : {}),
   }
 
-  const { data } = await request.post(`/bookings/${bookingUid}/cancel`, body, {
+  const { data } = await request.post(`/bookings/${encodeURIComponent(bookingUid)}/cancel`, body, {
     headers: { "cal-api-version": "2024-08-13" },
   })
 

@@ -22,8 +22,6 @@ export function getConfig(): Record<string, string> {
   try {
     return JSON.parse(raw)
   } catch {
-    throw new Error(
-      `x-config header contains malformed JSON: ${raw.slice(0, 120)}`,
-    )
+    throw new Error("x-config header contains malformed JSON")
   }
 }

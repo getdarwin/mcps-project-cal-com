@@ -4,7 +4,7 @@ import { getRequest } from "../lib/request"
 
 export const schema = {
   bookingUid: z.string().describe("The unique identifier (UID) of the booking to reschedule"),
-  newStart: z.string().describe("New start time in ISO 8601 format (e.g. 2024-06-20T14:00:00Z)"),
+  newStart: z.string().datetime().describe("New start time in ISO 8601 format (e.g. 2024-06-20T14:00:00Z)"),
   rescheduleReason: z.string().optional().describe("Optional reason for rescheduling"),
 }
 
@@ -25,7 +25,7 @@ export default async function rescheduleBooking({
     ...(rescheduleReason ? { rescheduleReason } : {}),
   }
 
-  const { data } = await request.post(`/bookings/${bookingUid}/reschedule`, body, {
+  const { data } = await request.post(`/bookings/${encodeURIComponent(bookingUid)}/reschedule`, body, {
     headers: { "cal-api-version": "2024-08-13" },
   })
 

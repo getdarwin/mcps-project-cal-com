@@ -17,6 +17,10 @@ import { getConfig } from "./config"
 export function getRequest() {
   const config = getConfig()
 
+  if (!config.BASE_URL) {
+    throw new Error("BASE_URL is required for request client")
+  }
+
   const forwardedHeaders: Record<string, string> = {}
   if (config.API_KEY) forwardedHeaders["X-API-Key"] = config.API_KEY
   if (config.AUTHORIZATION)
@@ -25,5 +29,6 @@ export function getRequest() {
   return axios.create({
     baseURL: config.BASE_URL,
     headers: forwardedHeaders,
+    timeout: 10000,
   })
 }
